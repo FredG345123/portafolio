@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Rafael Cruz Barbosa · Full-Stack Developer</title>
+<meta name="description" content="Portafolio de Daniel Rafael Cruz Barbosa — Desarrollador full-stack. Apps en React Native, PWAs, automatización y desarrollo de videojuegos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e0d10;
+    --bg-2:#16151a;
+    --panel:#1b1a20;
+    --panel-2:#222127;
+    --line:rgba(255,255,255,.10);
+    --line-2:rgba(255,255,255,.06);
+    --ink:#ece8e1;
+    --ink-soft:#a39e95;
+    --ink-dim:#6f6a62;
+    --amber:#5bb073;       /* señal verde principal */
+    --amber-2:#86d09a;
+    --ember:#c75b3a;       /* acento secundario */
+    --jade:#5fa883;        /* "online"/disponible */
+    --display:'Fraunces',Georgia,serif;
+    --sans:'Space Grotesk',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:var(--sans);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 18% -10%,rgba(91,176,115,.07),transparent 55%),radial-gradient(circle at 85% 8%,rgba(199,91,58,.06),transparent 50%);
+    background-attachment:fixed;
+  }
+  ::selection{background:var(--amber);color:var(--bg)}
+  a{color:inherit;text-decoration:none}
+
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* ---------- top bar ---------- */
+  .top{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(14,13,16,.72);border-bottom:1px solid var(--line-2)}
+  .top .row{display:flex;align-items:center;gap:16px;padding:13px 0}
+  .logo{font-family:var(--mono);font-size:13px;letter-spacing:1px;color:var(--ink);font-weight:700}
+  .logo .br{color:var(--amber)}
+  .status{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;color:var(--ink-soft);letter-spacing:.5px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--jade);box-shadow:0 0 0 0 rgba(95,168,131,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,168,131,.5)}70%{box-shadow:0 0 0 7px rgba(95,168,131,0)}100%{box-shadow:0 0 0 0 rgba(95,168,131,0)}}
+  .top .spacer{flex:1}
+  .langtog{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-family:var(--mono);font-size:12px}
+  .langtog button{background:none;border:none;color:var(--ink-soft);padding:6px 11px;cursor:pointer;font-family:inherit;font-weight:500;transition:.18s}
+  .langtog button.on{background:var(--amber);color:var(--bg);font-weight:700}
+
+  /* ---------- hero ---------- */
+  .hero{padding:74px 0 48px;border-bottom:1px solid var(--line-2)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+  .eyebrow:before{content:"";width:30px;height:1px;background:var(--amber)}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(38px,7vw,76px);line-height:1.02;letter-spacing:-.02em}
+  h1 em{font-style:italic;color:var(--amber-2)}
+  .lede{margin-top:24px;max-width:560px;font-size:clamp(16px,2.2vw,19px);color:var(--ink-soft)}
+  .lede b{color:var(--ink);font-weight:500}
+  .cta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{font-family:var(--mono);font-size:13px;letter-spacing:.3px;padding:12px 18px;border-radius:10px;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:.18s;display:inline-flex;align-items:center;gap:9px}
+  .btn:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-1px)}
+  .btn.solid{background:var(--amber);color:var(--bg);border-color:var(--amber);font-weight:700}
+  .btn.solid:hover{background:var(--amber-2);color:var(--bg)}
+  .btn svg{width:15px;height:15px}
+
+  /* ---------- meta strip ---------- */
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:14px;overflow:hidden;margin:46px 0 0}
+  .strip > div{background:var(--bg-2);padding:18px 16px}
+  .strip .k{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-dim);margin-bottom:6px}
+  .strip .v{font-size:15px;color:var(--ink);font-weight:500}
+  @media(max-width:680px){.strip{grid-template-columns:1fr 1fr}}
+
+  /* ---------- section header ---------- */
+  section{padding:64px 0;border-bottom:1px solid var(--line-2)}
+  .shead{display:flex;align-items:baseline;gap:14px;margin-bottom:36px}
+  .shead .no{font-family:var(--mono);font-size:13px;color:var(--amber);font-weight:700}
+  .shead h2{font-family:var(--display);font-weight:500;font-size:clamp(26px,4vw,38px);letter-spacing:-.01em}
+  .shead .ln{flex:1;height:1px;background:var(--line-2)}
+
+  /* ---------- about ---------- */
+  .about{font-size:clamp(17px,2.4vw,21px);max-width:720px;color:var(--ink-soft);font-family:var(--display);font-weight:400;line-height:1.55}
+  .about b{color:var(--ink);font-weight:500}
+
+  /* ---------- projects ---------- */
+  .proj{display:flex;flex-direction:column;gap:20px}
+  .card{
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);
+    display:grid;grid-template-columns:300px 1fr;transition:.2s;
+  }
+  .card:hover{border-color:rgba(91,176,115,.4);transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+  .card .visual{position:relative;background:var(--panel-2);border-right:1px solid var(--line);min-height:200px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .card .visual img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+  /* fallback placeholder when no image */
+  .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;width:100%;height:100%}
+  .ph .glyph{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--amber);letter-spacing:1px;opacity:.92}
+  .ph .tag{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-dim)}
+  .ph .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);background-size:26px 26px;opacity:.5;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 75%)}
+  .card .body{padding:22px 24px}
+  .card .ptype{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ember);margin-bottom:9px}
+  .card h3{font-family:var(--display);font-weight:600;font-size:23px;letter-spacing:-.01em;margin-bottom:4px}
+  .card .role{font-family:var(--mono);font-size:12px;color:var(--ink-dim);margin-bottom:12px}
+  .card .desc{font-size:14.5px;color:var(--ink-soft);margin-bottom:16px}
+  .stack{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-family:var(--mono);font-size:11px;color:var(--ink-soft);border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--bg-2)}
+  .chip.hl{color:var(--amber);border-color:rgba(91,176,115,.35)}
+  @media(max-width:680px){.card{grid-template-columns:1fr}.card .visual{border-right:none;border-bottom:1px solid var(--line);min-height:150px}}
+
+  /* ---------- skills ---------- */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skcol h4{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line-2)}
+  .skcol ul{list-style:none}
+  .skcol li{font-size:14.5px;color:var(--ink-soft);padding:5px 0;display:flex;gap:9px}
+  .skcol li:before{content:"▹";color:var(--ember);font-size:12px}
+  @media(max-width:680px){.skills{grid-template-columns:1fr}}
+
+  /* ---------- contact ---------- */
+  .contact{text-align:center;padding:80px 0}
+  .contact h2{font-family:var(--display);font-weight:500;font-size:clamp(28px,5vw,46px);letter-spacing:-.01em;margin-bottom:14px}
+  .contact p{color:var(--ink-soft);max-width:440px;margin:0 auto 30px}
+  .links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--line-2);padding:26px 0;text-align:center;font-family:var(--mono);font-size:12px;color:var(--ink-dim)}
+
+  [data-en]{display:none}
+  html[lang="en"] [data-es]{display:none}
+  html[lang="en"] [data-en]{display:inline}
+  html[lang="en"] [data-en].block{display:block}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap row">
+    <span class="logo">DRC<span class="br">_</span>Barbosa</span>
+    <span class="status"><span class="dot"></span><span data-es>Disponible para proyectos</span><span data-en>Open to work</span></span>
+    <span class="spacer"></span>
+    <div class="langtog" role="group" aria-label="Idioma / Language">
+      <button id="es" class="on" onclick="setLang('es')">ES</button>
+      <button id="en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span data-es>Desarrollador Full-Stack</span><span data-en>Full-Stack Developer</span></div>
+    <h1>Daniel Rafael<br>Cruz <em>Barbosa</em></h1>
+    <p class="lede">
+      <span data-es>Desarrollador autodidacta de Nezahualcóyotl, México. Construyo <b>aplicaciones móviles, PWAs y herramientas de automatización</b> de punta a punta — y también diseño videojuegos. Más de 4 años combinando código, ventas y producto.</span>
+      <span data-en>Self-taught developer from Nezahualcóyotl, Mexico. I build <b>mobile apps, PWAs and automation tools</b> end to end — and design video games on the side. 4+ years blending code, sales and product.</span>
+    </p>
+    <div class="cta">
+      <a class="btn solid" href="#proyectos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <span data-es>Ver proyectos</span><span data-en>View projects</span>
+      </a>
+      <a class="btn" href="#contacto">
+        <span data-es>Contacto</span><span data-en>Get in touch</span>
+      </a>
+    </div>
+
+    <div class="strip">
+      <div><div class="k" data-es>Ubicación</div><div class="k" data-en>Location</div><div class="v">Edo. Méx, MX</div></div>
+      <div><div class="k" data-es>Enfoque</div><div class="k" data-en>Focus</div><div class="v">React Native · Web</div></div>
+      <div><div class="k" data-es>Idiomas</div><div class="k" data-en>Languages</div><div class="v"><span data-es>Español · Inglés</span><span data-en>Spanish · English</span></div></div>
+      <div><div class="k" data-es>Experiencia</div><div class="k" data-en>Experience</div><div class="v">4+ <span data-es>años</span><span data-en>years</span></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="sobre">
+  <div class="wrap">
+    <div class="shead"><span class="no">00</span><h2><span data-es>Sobre mí</span><span data-en>About</span></h2><span class="ln"></span></div>
+    <p class="about">
+      <span data-es>Empecé reparando computadoras y haciendo automatización con Python, y de ahí no paré. Hoy desarrollo aplicaciones completas en <b>React Native</b> y la web, con foco en que la gente real las use: guardado offline, exportación a PDF, interfaces claras. Aprendo rápido, prefiero entregar cosas que funcionan, y me muevo igual de bien hablando con un cliente que depurando un endpoint.</span>
+      <span data-en class="block">I started fixing computers and writing Python automation, and never stopped. Today I build full applications in <b>React Native</b> and on the web, focused on real-world use: offline storage, PDF export, clear interfaces. I learn fast, I'd rather ship things that work, and I'm as comfortable talking to a client as debugging an endpoint.</span>
+    </p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="proyectos">
+  <div class="wrap">
+    <div class="shead"><span class="no">01</span><h2><span data-es>Proyectos seleccionados</span><span data-en>Selected work</span></h2><span class="ln"></span></div>
+    <div class="proj" id="projList"></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="shead"><span class="no">02</span><h2><span data-es>Herramientas</span><span data-en>Toolbox</span></h2><span class="ln"></span></div>
+    <div class="skills">
+      <div class="skcol">
+        <h4>Frontend / Mobile</h4>
+        <ul>
+          <li>React Native (Android)</li><li>JavaScript / TypeScript</li>
+          <li>HTML · CSS</li><li>PWAs · Service Workers</li><li>React</li>
+        </ul>
+      </div>
+      <div class="skcol">
+        <h4>Backend / Data</h4>
+        <ul>
+          <li>Python</li><li>NestJS · Node.js</li><li>Prisma ORM</li>
+          <li>Twilio (SMS API)</li><li><span data-es>APIs REST · WebSockets</span><span data-en>REST APIs · WebSockets</span></li>
+        </ul>
+      </div>
+      <div class="skcol">
+        <h4><span data-es>Producto / Otros</span><span data-en>Product / Other</span></h4>
+        <ul>
+          <li>Git · VS Code · ADB</li><li>DaVinci Resolve</li>
+          <li>Krita · <span data-es>Diseño</span><span data-en>Design</span></li>
+          <li><span data-es>Ventas · Prospección B2B</span><span data-en>Sales · B2B prospecting</span></li>
+          <li><span data-es>Game design</span><span data-en>Game design</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <h2><span data-es>Construyamos algo</span><span data-en>Let's build something</span></h2>
+    <p>
+      <span data-es>Abierto a oportunidades como desarrollador full-stack. La mejor forma de contactarme:</span>
+      <span data-en>Open to full-stack developer roles. The best way to reach me:</span>
+    </p>
+    <div class="links">
+      <a class="btn solid" id="link-mail" href="mailto:danisam223@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        Email
+      </a>
+      <a class="btn" id="link-li" href="https://www.linkedin.com/in/daniel-rafael-cruz-barbosa-b8b7622aa/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" id="link-gh" href="https://github.com/FredG345123" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Daniel Rafael Cruz Barbosa · <span data-es>Hecho con código, no plantillas</span><span data-en>Built with code, not templates</span></div>
+</footer>
+
+<script>
+/* ===== PROYECTOS =====
+   Para AGREGAR UNA IMAGEN a un proyecto: pon la ruta en "image"
+   (ej. "img/covenant.png"). Si lo dejas en "" muestra la ficha con datos.
+*/
+const PROJECTS = [
+  {
+    glyph:"MTJ",
+    image:"", // <- pon aquí la imagen, ej "img/miltrij.png"
+    type_es:"PWA · Gestión comunitaria", type_en:"PWA · Community tool",
+    name:"MILTRIJ — Control de Retiro",
+    role_es:"Diseño y desarrollo full-stack", role_en:"Full-stack design & development",
+    desc_es:"App web instalable para gestionar un retiro: registro semanal de aportaciones con catálogo de productos, sumas automáticas, inventario, seguimiento de candidatos, exportación a PDF y respaldos. Funciona sin conexión.",
+    desc_en:"Installable web app to run a retreat: weekly contribution tracking with a product catalog, automatic totals, inventory, candidate follow-up, PDF export and backups. Works fully offline.",
+    stack:["PWA","JavaScript","Service Worker","jsPDF","Offline-first"]
+  },
+  {
+    glyph:"INV",
+    image:"",
+    type_es:"App móvil · Android", type_en:"Mobile app · Android",
+    name:"App de Inventario",
+    role_es:"Desarrollo React Native", role_en:"React Native development",
+    desc_es:"Aplicación Android para llevar inventario con registro semanal manual y exportación de resúmenes a PDF desde la propia app, construida para una usuaria de la comunidad.",
+    desc_en:"Android app for inventory tracking with manual weekly snapshots and in-app PDF export of summaries, built for a community member.",
+    stack:["React Native","Android","AsyncStorage","PDF export"]
+  },
+  {
+    glyph:"RTN",
+    image:"",
+    type_es:"App móvil · Android", type_en:"Mobile app · Android",
+    name:"Gestor de Rutinas",
+    role_es:"Desarrollo React Native", role_en:"React Native development",
+    desc_es:"Administrador de hábitos con tareas, prioridades, duraciones y repeticiones personalizadas, subtareas, vista de calendario semanal, modo claro/oscuro, rachas y estadísticas. Notificaciones nativas con Notifee.",
+    desc_en:"Habit manager with tasks, priorities, durations and custom repeats, subtasks, a weekly calendar view, light/dark mode, streaks and weekly stats. Native notifications via Notifee.",
+    stack:["React Native","Notifee","AsyncStorage","DateTimePicker"]
+  },
+  {
+    glyph:"☕",
+    image:"",
+    type_es:"PWA + Documentación", type_en:"PWA + Documentation",
+    name:"Cafetería La Salle",
+    role_es:"Propuesta digital completa", role_en:"End-to-end digital proposal",
+    desc_es:"Propuesta operativa para una cafetería universitaria: menú PWA con caché offline (pensado para congestión de señal en horas pico), carta imprimible, lona y documentación de cumplimiento normativo (NOM-251/051/093).",
+    desc_en:"Operational proposal for a university cafeteria: an offline-cached PWA menu (designed around peak-hour signal congestion), printable menu, banner, and regulatory compliance docs (Mexican NOM-251/051/093).",
+    stack:["PWA","HTML/CSS","Service Worker","UX","Docs"]
+  },
+  {
+    glyph:"SMS",
+    image:"",
+    type_es:"Automatización · Backend", type_en:"Automation · Backend",
+    name:"Automatización SMS",
+    role_es:"Python + Twilio", role_en:"Python + Twilio",
+    desc_es:"Herramientas de marketing por SMS construidas con Python y la API de Twilio para envíos automatizados, dentro de mi trabajo freelance.",
+    desc_en:"SMS marketing tools built with Python and the Twilio API for automated campaigns, part of my freelance work.",
+    stack:["Python","Twilio API","Automation"]
+  },
+  {
+    glyph:"COV",
+    image:"",
+    type_es:"Videojuego · En desarrollo", type_en:"Video game · In development",
+    name:"Covenant",
+    role_es:"Mecánicas y narrativa", role_en:"Mechanics & narrative",
+    desc_es:"Juego 2D estilo Cuphead donde cada jefe encarna un pecado capital con mecánicas propias (p. ej. un jefe-casino con ruleta y fichas). Sistema de combate, roster de jefes y narrativa por capas diseñados de cero, con equipo pequeño.",
+    desc_en:"A Cuphead-style 2D game where each boss embodies a deadly sin with its own mechanics (e.g. a casino boss built on roulette and chips). Combat system, boss roster and layered narrative designed from scratch with a small team.",
+    stack:["Game design","Narrative","Krita","2D"]
+  }
+];
+
+const list = document.getElementById('projList');
+function lang(){return document.documentElement.lang==='en'?'en':'es';}
+function render(){
+  const L=lang();
+  list.innerHTML = PROJECTS.map(p=>{
+    const visual = p.image
+      ? `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+         <div class="ph" style="display:none"><div class="grid-bg"></div><div class="glyph">${p.glyph}</div><div class="tag">${p.name}</div></div>`
+      : `<div class="ph"><div class="grid-bg"></div><div class="glyph">${p.glyph}</div><div class="tag">${L==='en'?p.type_en:p.type_es}</div></div>`;
+    return `
+      <article class="card">
+        <div class="visual">${visual}</div>
+        <div class="body">
+          <div class="ptype">${L==='en'?p.type_en:p.type_es}</div>
+          <h3>${p.name}</h3>
+          <div class="role">${L==='en'?p.role_en:p.role_es}</div>
+          <p class="desc">${L==='en'?p.desc_en:p.desc_es}</p>
+          <div class="stack">${p.stack.map((s,i)=>`<span class="chip${i===0?' hl':''}">${s}</span>`).join('')}</div>
+        </div>
+      </article>`;
+  }).join('');
+}
+function setLang(l){
+  document.documentElement.lang=l;
+  document.getElementById('es').classList.toggle('on',l==='es');
+  document.getElementById('en').classList.toggle('on',l==='en');
+  try{localStorage.setItem('lang',l)}catch(e){}
+  render();
+}
+document.getElementById('yr').textContent=new Date().getFullYear();
+let saved='es';try{saved=localStorage.getItem('lang')||'es'}catch(e){}
+setLang(saved);
+</script>
+</body>
+</html>
